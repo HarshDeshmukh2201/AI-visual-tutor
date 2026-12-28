@@ -1,0 +1,43 @@
+﻿body{background:radial-gradient(ellipse at 15% 30%,#e7defa99,transparent 38%),radial-gradient(ellipse at 90% 48%,#ffead899,transparent 38%),#fffdf9}
+.brand,h1,.card h2,.preparing h2,.chalk.chalk h2{font-family:'Fraunces Variable',Georgia,serif;font-weight:650}
+.brand{font-size:30px;letter-spacing:-1.6px}
+.brand img{width:44px;filter:drop-shadow(0 4px 6px #5927cb26)}
+h1{font-size:clamp(42px,5.6vw,72px);letter-spacing:-.055em;line-height:1.1;margin:24px auto}
+em{font-style:italic;color:#6b3bdc}
+.hero .badge{font-size:11px;text-transform:uppercase;letter-spacing:.12em}
+.hero .entry{box-shadow:0 12px 36px #5d38ac1c,0 0 0 6px #fff9}
+.primary,.card.c0{background:linear-gradient(114deg,#7851ed,#5324bd)}
+.card.c0{color:white;--accent:#fff;border-color:transparent;box-shadow:0 12px 28px #5125ba29}
+.c0 .art{color:#321774}
+.c0 b{color:#6632d0}
+.c0 p{color:#f1ebff}
+.card.c0:hover{color:white}
+.card h2{font-size:31px}
+.c1{background:linear-gradient(118deg,#e1fbef,#b2eadd)}
+.orrery{position:relative;width:144px;height:144px;display:grid;place-items:center;margin:8px auto 32px}
+.orrery img{filter:drop-shadow(0 8px 10px #653be644)}
+.orrery div{position:absolute;inset:0;border:1px dashed #b6a0ed;border-radius:50%;animation:orbit 9s linear infinite}
+.orrery span{position:absolute;display:grid;place-items:center;inset:-17px auto auto 53px;background:white;color:#6739d9;border-radius:13px;width:36px;height:36px;box-shadow:0 4px 13px #421c9321}
+.orrery span:nth-child(2){inset:88px auto auto -8px;color:#ad5e0a;background:#ffebbd}
+.orrery span:last-child{inset:88px -8px auto auto;color:#086657;background:#c3f6e8}
+.orrery svg{animation:orbit 9s linear infinite reverse}
+@keyframes orbit{to{transform:rotate(360deg)}}
+
+.beam{height:6px;overflow:hidden;background:#f1eefb;border-radius:10px;margin-bottom:14px}
+.beam:before{content:'';display:block;height:100%;width:45%;border-radius:10px;background:linear-gradient(90deg,#9365ff,#5732ce,#5acebc);animation:sweep 1.7s ease-in-out infinite alternate}
+@keyframes sweep{to{transform:translateX(123%)}}
+.preparing small{color:#685887}
+@media(max-width:600px){.brand{font-size:22px;gap:6px}.brand img{width:32px}.card h2{font-size:26px}nav{padding-inline:12px}.hero>p{max-width:340px;margin-inline:auto}}
+@media(prefers-reduced-motion:reduce){.orrery div,.orrery svg,.beam:before{animation:none}}
+
+.brand,.hero h1,.card h2,.chalk.chalk h2,.preparing h2{font-style:italic}
+.brand i{color:#7045e8}
+.brand{letter-spacing:-1.2px;font-size:clamp(20px,3vw,30px)}
+.studio .screen.photographic{background-size:cover;background-position:center;text-shadow:0 2px 6px #000,0 0 18px #0008}
+.photographic .numbers{text-shadow:none}
+.waiting{padding-bottom:6px;background:#151628}
+.preparing{background:radial-gradient(ellipse at top,#483580,#14162e 80%);background-size:cover;background-position:center;padding:40px 16px;min-height:clamp(360px,49vw,490px);display:grid;place-content:center;text-align:center;color:white}
+.preparing h2{font-size:clamp(25px,4vw,38px);margin:6px 0 10px}
+.preparing small{color:#e4dff7;font-size:14px}
+.waiting .beam{margin:20px;background:#38354c}
+@media(max-width:450px){nav button:not(.brand){font-size:0;gap:0}nav button:not(.brand) svg{display:block;width:22px}nav{gap:18px}.brand{font-size:22px}}
