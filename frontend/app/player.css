@@ -33,10 +33,10 @@
 .studyTools button{min-height:38px;white-space:nowrap}
 .studyTools button:hover,.studyTools button[aria-pressed=true]{color:#432494}
 .studyTools button[aria-pressed=true] svg{fill:currentColor}
-.studyTools details{flex:1;line-height:38px;cursor:pointer;font-weight:650}
-.studyTools details[open]{flex-basis:100%}
+
+
 .studyTools{flex-wrap:wrap}
-.studyTools p{font-weight:500;overflow-wrap:anywhere}
+
 @media(max-width:650px){
 .transport{justify-content:center;padding:4px 5px 10px}
 .studioTop{padding:15px}

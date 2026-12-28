@@ -1,5 +1,6 @@
 'use client'
 import {visual} from './visual'
+import Theme from './Theme'
 import Interview from './Interview'
 import Preparing from './Preparing'
 import Player from './Player'
@@ -69,9 +70,9 @@ const field=(follow=false)=><form className="entry" onSubmit={e=>{e.preventDefau
 <input required maxLength={400} aria-label={follow?'Question':'Topic'} placeholder={listening?'Listening…':follow?'Ask a follow-up question…':'What would you like to learn?'} value={follow?question:topic} onFocus={()=>follow&&A(false)} onChange={e=>follow?Q(e.target.value):T(e.target.value)}/>
 <button type="button" aria-label="Voice input" className={listening?'text-red-500':'text-gray-500'} onClick={()=>listen(follow?Q:T,follow?lesson.lang:lang)}><Mic size={21}/></button>
 <button aria-label={follow?"Ask":"Start class"} className="primary" disabled={busy||follow&&!question.trim()}><span>{follow?'Ask':'Start class'}</span><ArrowRight size={19}/></button></form>
-return <><header><nav><button onClick={()=>go('Home')} className="brand"><img alt="" src="/tutor.svg" width="44" height="44"/><span>AI Tutor <i>Studio</i></span></button>
-<button onClick={()=>go('Library')}><LibraryBig/>Library</button><button onClick={()=>go('Settings')}><Settings2/>Settings</button></nav></header>
-<main>{busy?<><button className="mb-5" onClick={()=>go(view)}><ChevronLeft/> Cancel</button><h2 className="mb-5 wrap-anywhere">{busy.title}</h2><Preparing {...busy}/></>:view==='Home'?<>
+return <><header><nav><button onClick={()=>go('Home')} className="brand"><img alt="" src="/ai-tutor.svg" width="44" height="44"/><span>AI Tutor <i>Studio</i></span></button>
+<button onClick={()=>go('Library')}><LibraryBig/>Library</button><button onClick={()=>go('Settings')}><Settings2/>Settings</button><Theme/></nav></header>
+<main className={view==='Classroom'&&slide&&!busy?'classroom':''}>{busy?<><button className="mb-5" onClick={()=>go(view)}><ChevronLeft/> Cancel</button><h2 className="mb-5 wrap-anywhere">{busy.title}</h2><Preparing {...busy}/></>:view==='Home'?<>
 <section className="hero">
 <div className="doodle left"><Atom size={80} strokeWidth={1.4}/><i>✦</i></div>
 <svg className="doodle plane" viewBox="0 0 160 120" fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round"><path d="M55 42L146 9 119 84 94 61 78 78 79 53Z" fill="#ebe5ff"/><path d="M79 53L146 9 94 61 78 78"/><path strokeDasharray="6 6" d="M73 83Q12 136 29 83T0 96"/></svg>
@@ -94,8 +95,8 @@ return <><header><nav><button onClick={()=>go('Home')} className="brand"><img al
 {Object.entries({goal:'Goal (optional)',prior:'Already know (optional)',minutes:'Minutes per class',count:'Number of classes'}).map(([k,v])=><label key={k}>{v}{typeof details[k]==='number'?<select value={details[k]} onChange={e=>F({...details,[k]:+e.target.value})}>{(k==='minutes'?[5,10,15]:[6,12,18,30,48]).map(n=><option key={n}>{n}</option>)}</select>:<input maxLength={500} value={details[k]} onChange={e=>F({...details,[k]:e.target.value})}/>}</label>)}
 {languages}<button className="primary">Create plan <ArrowRight/></button></form>}
 {view==='Course'&&<><p>{course.done.length} of {course.classes.length} complete · {course.minutes} min each</p>{course.classes.map((c,i)=><div key={i}>{course.classes[i-1]?.section!==c.section&&<h3 className="mt-6">{c.section}</h3>}<button className="row" onClick={()=>{let existing=saved.find(a=>a.parent===course.id&&a.number===i);existing?open(existing):generate('class',c.title,{course:course.topic,number:i,minutes:course.minutes,goal:course.goal,prior:course.prior,lang:course.lang})}}>{i+1}. {c.title}{course.done.includes(i)?<Check/>:<Play/>}</button></div>)}</>}
-{view==='Mock interview'&&<Interview {...{lesson,prefs,listen,listening,finish}} exit={()=>go('Classroom')}/>}
-{view==='Classroom'&&(slide?<><Player {...{lesson,index,playing,prefs,change,move,toggleCard}} setPlaying={A}/>{field(true)}</>:<><h3>Quick quiz · {quiz.question}</h3>{quiz.options.map((x,i)=><button key={i} className="row" onClick={()=>B(i)}>{x}{answer===i&&<Check/>}</button>)}{answer!==null&&<p className="my-5">{answer===quiz.answer?'Correct!':'Answer: '+quiz.options[quiz.answer]} {quiz.why}</p>}<div className="flex flex-wrap gap-4 mt-6"><button className="primary" onClick={()=>go('Mock interview')}>Mock interview ? 3 questions</button><button onClick={()=>open(lesson)}>Replay</button><button className="primary" onClick={finish}>Finish lesson</button></div></>)}
+{view==='Mock interview'&&<Interview {...{lesson,prefs,finish}} exit={()=>go('Classroom')}/>}
+{view==='Classroom'&&(slide?<><Player {...{lesson,index,playing,prefs,change,move,toggleCard}} setPlaying={A}/>{field(true)}</>:<><h3>Quick quiz · {quiz.question}</h3>{quiz.options.map((x,i)=><button key={i} className="row" onClick={()=>B(i)}>{x}{answer===i&&<Check/>}</button>)}{answer!==null&&<p className="my-5">{answer===quiz.answer?'Correct!':'Answer: '+quiz.options[quiz.answer]} {quiz.why}</p>}<div className="flex flex-wrap gap-4 mt-6"><button className="primary" onClick={()=>go('Mock interview')}>Voice mock interview ? 3 questions</button><button onClick={()=>open(lesson)}>Replay</button><button className="primary" onClick={finish}>Finish lesson</button></div><p className="mt-3 text-sm">In a voice interview, the tutor reads each question and then turns on your microphone. Review your words before submitting.</p></>)}
 </>}
 {error&&<button role="alert" className="notice" onClick={()=>E('')}>{error} ×</button>}
 

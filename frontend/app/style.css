@@ -2,7 +2,7 @@
 :root{--ink:#211d38;--purple:#7045e8}
 body{background:radial-gradient(ellipse at 50% 27%,#f4f0ff,transparent 55%),#fcfbff;color:var(--ink);min-height:100vh;font-family:"Plus Jakarta Sans Variable",sans-serif}
 button,strong,.badge,nav,.entry,.suggestions,label,.switch{display:flex;align-items:center;gap:9px}
-button{cursor:pointer;font-weight:650;transition:.18s}
+button{cursor:pointer;font-weight:650;transition:color .18s,background-color .18s,transform .18s}
 button:hover{color:var(--purple);transform:translateY(-1px)}
 button:disabled{opacity:.45}
 header{background:#ffffffcc;border-bottom:1px solid #ebe9f3}

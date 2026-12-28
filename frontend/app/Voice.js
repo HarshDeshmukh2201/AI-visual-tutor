@@ -1,10 +1,10 @@
-﻿import {useEffect,useRef,useState} from 'react'
+import {useEffect,useRef,useState} from 'react'
 
-export function useVoice({text,lang,prefs,playing,onEnd,onTime}){
+export function useVoice({text,lang,prefs,playing,onEnd,onTime,onUnavailable}){
   const [state,set]=useState('')
   const events=useRef({})
   const cache=useRef({})
-  useEffect(()=>{events.current={onEnd,onTime}})
+  useEffect(()=>{events.current={onEnd,onTime,onUnavailable}})
   const engine=prefs.Narrator||'Gemini'
   useEffect(()=>{
     if(!playing||prefs.Voice==='Off'||!text){set('');return}
@@ -16,6 +16,7 @@ export function useVoice({text,lang,prefs,playing,onEnd,onTime}){
       set('Device voice')
       const synth=window.speechSynthesis
       function silent(){
+        if(active&&events.current.onUnavailable)return events.current.onUnavailable()
         if(active)timer=setTimeout(finish,Math.max(2000,text.split(/\s+/).length*450/+prefs.Speed))
       }
       if(!synth)return silent()

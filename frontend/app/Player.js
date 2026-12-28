@@ -1,3 +1,4 @@
+import Transcript,{sentences} from './Transcript'
 import {useVoice} from './Voice'
 import {visual} from './visual'
 import Scene from './Scene'
@@ -5,9 +6,10 @@ import {useState,useRef,useEffect} from 'react'
 import {Play,Pause,SkipBack,SkipForward,Maximize,Minimize,Volume2,VolumeX,Captions,Bookmark,Sun,Moon,RotateCcw} from 'lucide-react'
 import './player.css'
 
-function Narration({slide,playing,prefs,lang,advance,cc}){
-  const lines=slide.text.trim().split(/(?<=[.!?।])\s+/)
+function Narration({slide,playing,prefs,lang,advance,cc,onLine}){
+  const lines=sentences(slide.text)
   const [line,setLine]=useState(0)
+  useEffect(()=>onLine(line),[line,onLine])
   const next=useRef(advance)
   useEffect(()=>{next.current=advance})
   const state=useVoice({text:slide.text,playing,prefs,lang,onEnd:advance,onTime:fraction=>{
@@ -25,6 +27,7 @@ function Narration({slide,playing,prefs,lang,advance,cc}){
 }
 
 export default function Player({lesson,index,playing,setPlaying,prefs,change,move,toggleCard}){
+  const [line,onLine]=useState(0)
   const root=useRef(null)
   const [cc,setCC]=useState(true)
   const [full,setFull]=useState(false)
@@ -51,7 +54,7 @@ export default function Player({lesson,index,playing,setPlaying,prefs,change,mov
   function button(title,Icon,action,pressed,disabled=false){
     return <button aria-label={title} title={title} onClick={action} aria-pressed={pressed} disabled={disabled}><Icon size={19}/></button>
   }
-  return <section ref={root} className={'studio '+(full?'expanded ':'')+(light?'paper':'')} aria-label="Lesson player">
+  return <div className="lessonGrid"><section ref={root} className={'studio '+(full?'expanded ':'')+(light?'paper':'')} aria-label="Lesson player">
     <div className={'screen'+(photo&&!light?' photographic':'')} style={photo&&!light?{backgroundImage:'linear-gradient(#10162a56,#10152587 55%,#071123e6),url(/'+photo+'.webp)'}:undefined}>
       <div className="studioTop">
         <span><i/>{playing?'Playing':'Paused'} · {lang}</span>
@@ -60,7 +63,7 @@ export default function Player({lesson,index,playing,setPlaying,prefs,change,mov
       <div className="chalk" key={index+'-'+repeat}>
         <h2>{slide.title}<svg viewBox="0 0 320 14" preserveAspectRatio="none"><path d="M4 11Q102 0 316 6L88 10" pathLength="1"/></svg></h2>
         <Scene slide={slide} playing={playing}/>
-        <Narration {...{slide,playing,prefs,lang,cc}} advance={()=>move(index+1)}/>
+        <Narration onLine={onLine} {...{slide,playing,prefs,lang,cc}} advance={()=>move(index+1)}/>
       </div>
       <div className="ledge"><b/><b/><i/></div>
     </div>
@@ -83,9 +86,11 @@ export default function Player({lesson,index,playing,setPlaying,prefs,change,mov
       </div>
     </div>
     <div className="studyTools">
-      <details><summary>Transcript</summary><p>{slide.text}</p></details>
+
 
       <button aria-pressed={!!slide.pinned} onClick={toggleCard}><Bookmark size={18}/>{slide.pinned?'Saved for revision':'Save for revision'}</button>
     </div>
   </section>
+  <Transcript {...{slides,index,line}} jump={i=>{move(i);replay(n=>n+1);setPlaying(true)}}/>
+  </div>
 }

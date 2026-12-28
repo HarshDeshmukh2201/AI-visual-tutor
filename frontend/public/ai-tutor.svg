@@ -1,0 +1,15 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <title>AI Tutor Studio</title>
+  <defs>
+    <linearGradient id="ink" x1="14" y1="54" x2="40" y2="10" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5130DA"/><stop offset="1" stop-color="#A376FF"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="34" y1="24" x2="55" y2="57" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4631BA"/><stop offset="1" stop-color="#9075FF"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#fold)" d="M25 12Q31 3 37 13L59 51Q62 57 55 57H46L25 21Z"/>
+  <path fill="url(#ink)" d="M37 13Q31 3 24 13L2 51Q-1 57 6 57H15L35 21Q38 16 37 13Z"/>
+  <path fill="#14BAAE" d="M20 56Q29 54 31 41Q34 54 43 56Q34 57 31 63Q28 57 20 56Z" transform="translate(0 -6)"/>
+  <path fill="#9462FF" d="M52 1Q53 11 63 13Q53 15 52 25Q50 15 41 13Q50 11 52 1Z"/>
+</svg>

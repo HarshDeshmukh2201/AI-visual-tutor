@@ -1,4 +1,4 @@
-﻿import {useEffect,useState} from 'react'
+import {useEffect,useState} from 'react'
 import {Atom,Lightbulb,Orbit} from 'lucide-react'
 import {visual} from './visual'
 
@@ -12,7 +12,7 @@ export default function Preparing({mode,title}){
   return <section className="studio waiting" aria-label="Lesson player" aria-busy="true">
     <div className="preparing" style={photo?{backgroundImage:'linear-gradient(#101128ae,#16132bed),url(/'+photo+'.webp)'}:undefined}>
       <div className="orrery" aria-hidden="true">
-        <img src="/tutor.svg" alt="" width="64" height="64"/>
+        <img src="/ai-tutor.svg" alt="" width="64" height="64"/>
         <div>{[Atom,Lightbulb,Orbit].map((Icon,i)=><span key={i}><Icon size={20}/></span>)}</div>
       </div>
       <h2>{mode==='plan'?'Mapping your course':mode==='followup'?'Working through your question':'Building your lesson'}</h2>
